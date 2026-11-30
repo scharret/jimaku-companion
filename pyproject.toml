@@ -1,0 +1,41 @@
+[project]
+name = "jimaku-companion"
+version = "0.1.0"
+description = "Second-screen transcript of the subtitles playing on any Jellyfin client, scannable by Yomitan"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.32"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff==0.16.*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 99  # PEP 8 allows up to 99 when a team agrees on it
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "B", "UP", "SIM", "RUF",
+    # Readability limits, so CI blocks hard-to-read code whoever writes it:
+    "C90",    # cyclomatic complexity
+    "PLR09",  # too many arguments / branches / returns / statements
+    "RET",    # needless else after return, superfluous assignments before return
+    "ERA",    # commented-out code
+    "PIE",    # unnecessary pass, duplicate class fields...
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.ruff.lint.pylint]
+max-args = 5         # self included: 4 real parameters, group the rest in a dataclass
+max-branches = 10
+max-returns = 4
+max-statements = 30
+
+[tool.ruff.lint.per-file-ignores]
+# Payload builders take many keyword-only defaults so each test sets only what it checks.
+"tests/conftest.py" = ["PLR0913"]

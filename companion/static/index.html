@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jimaku companion</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="now">
+      <div class="status"><span id="dot" class="dot"></span><span id="title">Waiting for playback…</span></div>
+      <div id="device" class="meta"></div>
+    </div>
+    <div class="controls">
+      <select id="track" aria-label="Subtitle track" disabled></select>
+      <button id="offset-minus" type="button" title="Subtitles earlier ([)">−</button>
+      <span id="offset" title="Subtitle offset">0.00 s</span>
+      <button id="offset-plus" type="button" title="Subtitles later (])">+</button>
+      <button id="replay" type="button" data-title="Replay the current line on the TV (R)" disabled>↺</button>
+      <button id="playpause" type="button" data-title="Play / pause the TV (Space)" disabled>⏯</button>
+    </div>
+  </header>
+  <!-- Plain DOM text on purpose: Yomitan and other popup dictionaries can only scan real text. -->
+  <main id="transcript" lang="ja"></main>
+  <button id="follow" type="button" hidden>Follow playback</button>
+  <div id="banner" role="status" hidden></div>
+</body>
+</html>
