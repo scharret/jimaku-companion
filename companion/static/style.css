@@ -1,0 +1,172 @@
+:root {
+  color-scheme: dark;
+  --bg: #11141b;
+  --panel: #1a1f2b;
+  --border: #2a3142;
+  --text: #e8ecf3;
+  --muted: #8a93a6;
+  --accent: #6ea8fe;
+  --current: #23314d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.4 system-ui, sans-serif;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.now {
+  min-width: 0;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+#title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dot {
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.dot.playing {
+  background: #4ade80;
+}
+
+.dot.paused {
+  background: #facc15;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+button,
+select {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #262c3a;
+  color: var(--text);
+  font: inherit;
+}
+
+button:disabled,
+select:disabled {
+  opacity: 0.4;
+}
+
+#offset {
+  min-width: 4.5em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 50vh; /* room to center the last lines */
+}
+
+.cue {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+}
+
+.cue.current {
+  background: var(--current);
+}
+
+.cue.current.gap {
+  background: none;
+  outline: 1px solid var(--current);
+}
+
+.time {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  cursor: pointer;
+}
+
+.time:hover {
+  color: var(--accent);
+}
+
+.text {
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+  font-size: clamp(1.25rem, 2.6vw, 1.9rem);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+#follow {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: var(--accent);
+  color: #0b1020;
+  font-weight: 600;
+}
+
+#banner {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0.6rem 1rem;
+  background: #7f1d1d;
+  color: #fff;
+}
+
+[hidden] {
+  display: none !important;
+}

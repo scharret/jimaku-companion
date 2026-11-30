@@ -1,0 +1,8 @@
+# Only companion/ is copied; keep the build context small and free of secrets.
+.env
+.git
+.venv
+**/__pycache__
+.pytest_cache
+.ruff_cache
+tests
