@@ -52,6 +52,9 @@ healthcheck, static page), `pyproject.toml`, `.gitignore`, `CLAUDE.md`.
 
 ## Remaining work, in order
 
+Done: 1 (tests, 160 passing) and 2 (CI, plus a minimal `Dockerfile` / `.dockerignore` so the
+`image` job has something to build). Step 3 still needs `docker-compose.yml` and `.env.example`.
+
 1. **Tests** (`tests/`): `conftest.py` with a `FakeJellyfin` in-process HTTP server (port 0) that
    implements the 4 routes above, records each request and rejects a wrong `Authorization` header;
    a fake monotonic time. Cover:

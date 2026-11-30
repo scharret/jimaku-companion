@@ -25,6 +25,7 @@ select = [
     "RET",    # needless else after return, superfluous assignments before return
     "ERA",    # commented-out code
     "PIE",    # unnecessary pass, duplicate class fields...
+    "PLC0415",  # imports inside functions hide dependencies
 ]
 
 [tool.ruff.lint.mccabe]
